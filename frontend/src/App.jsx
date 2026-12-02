@@ -14,7 +14,7 @@ function Chart({points=[]}) {
 }
 export default function App(){
  const [symbol,setSymbol]=useState('AAPL'),[data,setData]=useState(null),[error,setError]=useState(''),[busy,setBusy]=useState(false),[apiOnline,setApiOnline]=useState(false);
- const load=async(code=symbol)=>{const s=code.trim().toUpperCase();if(!s)return;setSymbol(s);setBusy(true);setError('');try{const res=await fetch(API+'/api/stock/'+encodeURIComponent(s));const body=await res.json();if(!res.ok)throw new Error(body.detail||'请求失败');setData(body);document.title=body.symbol+' — ALPHA TERMINAL';}catch(e){setError(e.message);setData(null);}finally{setBusy(false);}};
+ const load=async(code=symbol)=>{const s=code.trim().toUpperCase();if(!s)return;setSymbol(s);setBusy(true);setError('');try{const res=await fetch(API+'/api/stock?symbol='+encodeURIComponent(s));const body=await res.json();if(!res.ok)throw new Error(body.detail||'请求失败');setData(body);document.title=body.symbol+' — ALPHA TERMINAL';}catch(e){setError(e.message);setData(null);}finally{setBusy(false);}};
  useEffect(()=>{fetch(API+'/api/health').then(r=>setApiOnline(r.ok)).catch(()=>setApiOnline(false));load('AAPL');},[]);
  const positive=(data?.change_percent||0)>=0;
  return <div className="shell"><aside className="sidebar"><div className="brand"><div className="logo">α</div><div><b>ALPHA</b><small>TERMINAL</small></div></div><p className="side-label">WORKSPACE</p><a className="nav active" href="#">◫　市场概览</a><a className="nav" href="#watchlist">◎　自选观察</a><div className="side-bottom"><span className={apiOnline?'dot':'dot offline'}/>{apiOnline?<Wifi size={13}/>:<WifiOff size={13}/>} API SYSTEM <b>{apiOnline?'CONNECTED':'CHECKING'}</b></div></aside>
