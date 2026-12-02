@@ -19,6 +19,10 @@ ASSETS = {
 def health():
     return {"status": "ok", "service": "alpha-terminal-api", "mode": "mock"}
 
+@app.get("/api/stock")
+def get_stock_query(symbol: str):
+    return get_stock(symbol)
+
 @app.get("/api/stock/{symbol}")
 def get_stock(symbol: str):
     symbol = symbol.upper().strip()
